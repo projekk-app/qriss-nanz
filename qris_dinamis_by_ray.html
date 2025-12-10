@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>𝐐𝐑𝐈𝐒 𝐂𝐎𝐍𝐕𝐄𝐑𝐓𝐄𝐑 𝐁𝐘 𝐍𝐀𝐍𝐙</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    /* CSS SAMA SEPERTI SEBELUMNYA */
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+    background: url('https://files.catbox.moe/3xmeht.jpg') no-repeat center center fixed;
+    background-size: cover;
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+    .page { width: 100%; max-width: 720px; background: #ffffff; border-radius: 12px; padding: 20px 18px 26px; box-shadow: 0 12px 40px rgba(15,23,42,0.12); border: 1px solid #dbe4ff; }
+    .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px; }
+    .page-title { font-size: 1.4rem; font-weight: 700; margin: 0; color: #1e3a8a; }
+    .page-subtitle { margin: 2px 0 0; font-size: 0.88rem; color: #6b7280; }
+    .brand-pill { padding: 6px 12px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-size: 0.8rem; font-weight: 600; border: 1px solid #bfdbfe; }
+    .info-box { background: #e0f2fe; border-radius: 8px; padding: 10px 12px; font-size: 0.85rem; color: #1e40af; border: 1px solid #bfdbfe; margin-bottom: 18px; }
+    .field-group { margin-bottom: 14px; }
+    label { display: block; font-size: 0.85rem; color: #4b5563; margin-bottom: 6px; font-weight: 500; }
+    .input { width: 100%; border-radius: 6px; border: 1px solid #d1d5db; padding: 10px 12px; font-size: 0.9rem; outline: none; transition: 0.2s; }
+    .input:focus { border-color: #2563eb; box-shadow: 0 0 0 1px rgba(37,99,235,0.30); }
+    .preview-image-box { margin-top: 6px; border-radius: 6px; border: 1px dashed #d1d5db; background: #f9fafb; padding: 10px; min-height: 110px; display: flex; justify-content: center; align-items: center; }
+    #previewImage { max-width: 100%; max-height: 220px; display: none; border-radius: 4px; }
+    .error-text { margin-top: 4px; font-size: 0.8rem; color: #b91c1c; display: none; }
+    .btn-primary { width: 100%; border-radius: 6px; border: none; padding: 10px 16px; font-size: 0.95rem; font-weight: 600; cursor: pointer; background: #2563eb; color: #ffffff; margin-top: 4px; box-shadow: 0 4px 12px rgba(37,99,235,0.2); }
+    .btn-primary:hover { background: #1d4ed8; }
+    .result-section { margin-top: 18px; padding-top: 16px; border-top: 1px solid #e5e7eb; }
+    .qr-wrapper { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-bottom: 15px;}
+    #dynamicQr { padding: 10px; background: white; border: 1px solid #eee; border-radius: 8px;}
+    .btn-row { display: flex; gap: 8px; justify-content: center; width: 100%; }
+    .btn-secondary, .btn-warning { flex: 1; border-radius: 6px; border: none; padding: 9px; font-weight: 600; cursor: pointer; color: white; font-size: 0.9rem;}
+    .btn-secondary { background: #059669; }
+    .btn-warning { background: #f59e0b; }
+    textarea.input { resize: vertical; min-height: 80px; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">𝐐𝐑𝐈𝐒 𝐂𝐎𝐍𝐕𝐄𝐑𝐓𝐄𝐑</h1>
+        <p class="page-subtitle">ᴜʙᴀʜ ǫʀɪs sᴛᴀᴛɪs ᴍᴇɴᴊᴀᴅɪ ᴅɪɴᴀᴍɪs ʙʏ ɴᴀɴᴢ.</p>
+      </div>
+      <div class="brand-pill">V 2.0</div>
+    </div>
+
+    <div class="info-box">
+      <strong>𝐈𝐍𝐅𝐎:</strong> ᴠᴇʀsɪ ɪɴɪ sᴜᴅᴀʜ ᴛᴇʀʙᴀʀᴜ,ᴍᴇᴍᴘᴇʀʙᴀɪᴋɪ ᴀʟɢᴏʀɪᴛᴍᴀ
+    </div>
+
+    <h2 style="font-size:1rem; margin:0 0 10px; color:#374151;">𝐈𝐧𝐩𝐮𝐭 𝐃𝐚𝐭𝐚</h2>
+
+    <div class="field-group">
+      <label>ᴜᴘʟᴏᴀᴅ ɢᴀᴍʙᴀʀ ǫʀɪs</label>
+      <input id="qrImage" type="file" accept="image/*" class="input" />
+      <div class="preview-image-box">
+        <img id="previewImage" alt="Preview QRIS" />
+        <span id="previewPlaceholder" style="color:#9ca3af; font-size:0.8rem;">ʙᴇʟᴜᴍ ᴀᴅᴀ ғɪʟᴇ ᴅɪᴘɪʟɪʜ..</span>
+      </div>
+      <div id="imageError" class="error-text"></div>
+    </div>
+
+    <div class="field-group">
+      <label>sᴛʀɪɴɢ ǫʀɪs</label>
+      <textarea id="qrisPayload" class="input" placeholder="ᴏᴛᴏᴍᴀᴛɪs ᴛᴇʀɪsɪ ᴊɪᴋᴀ sᴜᴅᴀʜ ᴜᴘʟᴏᴀᴅ ǫʀɪs"></textarea>
+    </div>
+
+    <div class="field-group">
+      <label>ɴᴏᴍɪɴᴀʟ (ʀᴜᴘɪᴀʜ)</label>
+      <input id="amount" type="number" min="1" class="input" placeholder="Contoh: 10000" />
+    </div>
+
+    <button id="generateBtn" class="btn-primary">𝐆𝐞𝐧𝐞𝐫𝐚𝐭𝐞 𝐐𝐑𝐈𝐒 𝐃𝐢𝐧𝐚𝐦𝐢𝐬</button>
+
+    <div class="result-section">
+      <p style="font-weight:600; margin-bottom:5px;">𝐇𝐚𝐬𝐢𝐥 𝐐𝐑𝐈𝐒</p>
+      <p id="resultAmount" style="color:#666; font-size:0.9rem; margin-top:0;">𝐍𝐨𝐦𝐢𝐧𝐚𝐥: -</p>
+
+      <div class="qr-wrapper">
+        <div id="dynamicQr"></div>
+        <div class="btn-row">
+          <button id="downloadBtn" class="btn-secondary">𝐃𝐎𝐖𝐍𝐋𝐎𝐀𝐃</button>
+          <button id="resetBtn" class="btn-warning">𝐑𝐄𝐒𝐄𝐓</button>
+        </div>
+      </div>
+
+      <label style="font-size:0.85rem; display:block; margin-bottom:5px;">sᴛʀɪɴɢ ʙᴀʀᴜ:</label>
+      <textarea id="dynamicPayload" class="input" readonly></textarea>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <script>
+    // --- ELEMENT SELECTORS ---
+    const fileInput = document.getElementById("qrImage");
+    const previewImage = document.getElementById("previewImage");
+    const previewPlaceholder = document.getElementById("previewPlaceholder");
+    const imageError = document.getElementById("imageError");
+    const qrisPayloadInput = document.getElementById("qrisPayload");
+    const amountInput = document.getElementById("amount");
+    const generateBtn = document.getElementById("generateBtn");
+    const dynamicPayloadEl = document.getElementById("dynamicPayload");
+    const dynamicQrContainer = document.getElementById("dynamicQr");
+    const resultAmountText = document.getElementById("resultAmount");
+    const downloadBtn = document.getElementById("downloadBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    let loadedImage = null;
+
+    // --- 1. HANDLE GAMBAR ---
+    fileInput.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      imageError.style.display = "none";
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (evt) => {
+        previewImage.src = evt.target.result;
+        previewImage.style.display = "block";
+        previewPlaceholder.style.display = "none";
+        
+        loadedImage = new Image();
+        loadedImage.src = evt.target.result;
+        loadedImage.onload = () => {
+          try {
+            const code = decodeQRFromImage(loadedImage);
+            if(code) qrisPayloadInput.value = code;
+          } catch (err) {
+            imageError.textContent = "QR tidak terbaca. Pastikan gambar jelas.";
+            imageError.style.display = "block";
+          }
+        };
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function decodeQRFromImage(img) {
+      const canvas = document.createElement("canvas");
+      canvas.width = img.naturalWidth;
+      canvas.height = img.naturalHeight;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0);
+      const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const code = jsQR(imageData.data, canvas.width, canvas.height);
+      return code ? code.data : null;
+    }
+
+    // --- 2. LOGIC QRIS (TLV & CRC) ---
+    
+    // Algoritma CRC16-CCITT (0xFFFF)
+    function crc16ccitt(data) {
+      let crc = 0xFFFF;
+      for (let i = 0; i < data.length; i++) {
+        crc ^= data.charCodeAt(i) << 8;
+        for (let j = 0; j < 8; j++) {
+          if ((crc & 0x8000) !== 0) {
+            crc = (crc << 1) ^ 0x1021;
+          } else {
+            crc = crc << 1;
+          }
+          crc = crc & 0xFFFF; // Limit to 16 bit
+        }
+      }
+      return crc.toString(16).toUpperCase().padStart(4, "0");
+    }
+
+    function parseTLV(payload) {
+      const items = [];
+      let pos = 0;
+      while (pos < payload.length) {
+        const id = payload.substr(pos, 2);
+        const lenStr = payload.substr(pos + 2, 2);
+        const len = parseInt(lenStr, 10);
+        if (isNaN(len)) break;
+        const val = payload.substr(pos + 4, len);
+        items.push({ id, val });
+        pos += 4 + len;
+      }
+      return items;
+    }
+
+    function buildTLV(items) {
+      return items.map(item => {
+        const len = item.val.length.toString().padStart(2, '0');
+        return item.id + len + item.val;
+      }).join('');
+    }
+
+    // --- FUNGSI GENERATE UTAMA ---
+    generateBtn.addEventListener("click", () => {
+      const rawPayload = qrisPayloadInput.value.trim();
+      const amount = amountInput.value;
+
+      if (!rawPayload) { alert("Data QRIS kosong!"); return; }
+      if (!amount || amount <= 0) { alert("Nominal tidak valid!"); return; }
+
+      try {
+        const newPayload = createDynamicQRIS(rawPayload, amount);
+        dynamicPayloadEl.value = newPayload;
+        resultAmountText.textContent = "Nominal: Rp " + parseInt(amount).toLocaleString('id-ID');
+        
+        dynamicQrContainer.innerHTML = "";
+        new QRCode(dynamicQrContainer, {
+          text: newPayload,
+          width: 200,
+          height: 200,
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      } catch (e) {
+        alert("Gagal memproses QRIS: " + e.message);
+      }
+    });
+
+    function createDynamicQRIS(payload, amount) {
+        let tlv = parseTLV(payload);
+        
+        // 1. Buang CRC lama (ID 63)
+        tlv = tlv.filter(x => x.id !== '63');
+
+        // 2. Ubah Tag 01 (Point of Initiation) jadi '12' (Dynamic)
+        // Static biasanya '11'. Kalau ada nominal, sebaiknya '12'.
+        const idx01 = tlv.findIndex(x => x.id === '01');
+        if (idx01 >= 0) {
+            tlv[idx01].val = '12';
+        }
+
+        // 3. Masukkan/Update Tag 54 (Amount)
+        const amountStr = parseFloat(amount).toFixed(2); // Format harus ada desimal (misal 10000.00)
+        const tag54 = { id: '54', val: amountStr };
+        
+        const idx54 = tlv.findIndex(x => x.id === '54');
+        const idx53 = tlv.findIndex(x => x.id === '53'); // Currency code
+
+        if (idx54 >= 0) {
+            tlv[idx54] = tag54; // Update jika sudah ada
+        } else if (idx53 >= 0) {
+            tlv.splice(idx53 + 1, 0, tag54); // Sisipkan setelah currency
+        } else {
+            // Fallback: sisipkan sebelum tag merchant name (59) atau city (60)
+            // Atau sekedar push sebelum CRC nanti
+            tlv.push(tag54);
+            tlv.sort((a, b) => a.id - b.id); // Sort agar rapi (opsional tapi bagus)
+        }
+
+        // 4. Rebuild String
+        let body = buildTLV(tlv);
+
+        // 5. Hitung CRC Baru
+        // INPUTNYA HARUS: Body + "6304" (Tanpa "0000")
+        const crcInput = body + "6304"; 
+        const crc = crc16ccitt(crcInput);
+
+        return body + "6304" + crc;
+    }
+
+    // --- DOWNLOAD & RESET ---
+    downloadBtn.addEventListener("click", () => {
+      const canvas = dynamicQrContainer.querySelector("canvas");
+      if(!canvas) return;
+      
+      // Bikin canvas baru dengan border putih
+      const border = 20;
+      const newCanvas = document.createElement("canvas");
+      newCanvas.width = canvas.width + (border * 2);
+      newCanvas.height = canvas.height + (border * 2);
+      const ctx = newCanvas.getContext("2d");
+      ctx.fillStyle = "#fff";
+      ctx.fillRect(0,0, newCanvas.width, newCanvas.height);
+      ctx.drawImage(canvas, border, border);
+      
+      const link = document.createElement("a");
+      link.download = "qris-dinamis.png";
+      link.href = newCanvas.toDataURL();
+      link.click();
+    });
+
+    resetBtn.addEventListener("click", () => {
+      fileInput.value = "";
+      previewImage.style.display = "none";
+      previewPlaceholder.style.display = "block";
+      qrisPayloadInput.value = "";
+      amountInput.value = "";
+      dynamicPayloadEl.value = "";
+      dynamicQrContainer.innerHTML = "";
+      resultAmountText.textContent = "Nominal: -";
+    });
+
+  </script>
+</body>
+</html>
